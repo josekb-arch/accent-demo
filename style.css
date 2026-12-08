@@ -81,7 +81,7 @@ html.no-gl .product__bottle{display:block;position:absolute;z-index:1;left:50%;t
 .product__fruit--mango{width:11vw;max-width:170px;left:32%;top:58%}
 .product__fruit--mandarina{width:10vw;max-width:150px;left:33%;top:62%}
 .product__fruit--romero{width:12vw;max-width:190px;left:33%;top:46%}
-html.no-gl .product__fruit{left:58%}
+html.no-gl .product__fruit{left:37%}
 @media (width<=768px){
  .product{padding:109px 16px 32px;display:flex;flex-direction:column}
  .prod-info{display:flex;flex-direction:column;gap:24px;margin-top:auto}
