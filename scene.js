@@ -56,9 +56,9 @@ export async function initScene(canvas, opts) {
   const TH = Math.PI * 1.4;
   const labGeo = new THREE.CylinderGeometry(0.1515, 0.1515, 0.26, 64, 1, true, -TH / 2, TH); labGeo.translate(0, 0.3 - 0.48, 0);
   const capGeo = new THREE.CylinderGeometry(0.064, 0.066, 0.034, 28); capGeo.translate(0, 0.975 - 0.48, 0);
-  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.04, transparent: true, opacity: 0.16, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.6, specularIntensity: 1, depthWrite: false });
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.04, transparent: true, opacity: 0.1, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.6, specularIntensity: 1, depthWrite: false });
   const capMat = new THREE.MeshStandardMaterial({ color: 0xd7d7dc, metalness: 1, roughness: 0.28 });
-  const liqMats = LIQ.map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.12, metalness: 0, transparent: true, opacity: 0.82, envMapIntensity: 0.45 }));
+  const liqMats = LIQ.map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.12, metalness: 0, transparent: true, opacity: 0.55, envMapIntensity: 0.45 }));
   const labMats = labels.map(t => new THREE.MeshStandardMaterial({ map: t, roughness: 0.55, metalness: 0, transparent: true }));
 
   function bottle(i) {
@@ -77,7 +77,7 @@ export async function initScene(canvas, opts) {
   const heroM = [[0.72, 0.5, 0.26, 26, 3, 0.5], [0.24, 0.36, 0.3, -22, 1, 0], [0.74, 0.17, 0.22, 14, 0, -0.8], [0.08, 0.62, 0.22, 28, 2, -0.6], [0.45, 0.08, 0.16, -10, 2, -2]];
   const hero = heroD.map((d, k) => bottle(d[4]));
   const endD = [[0.07, 0.30, 0.24, -18, 0], [0.62, 0.52, 0.2, 22, 3], [0.93, 0.80, 0.26, -12, 2]];
-  const endM = [[0.12, 0.27, 0.16, -18, 0], [0.86, 0.47, 0.13, 22, 3], [0.18, 0.84, 0.15, -12, 2]];
+  const endM = [[0.12, 0.27, 0.16, -18, 0], [0.93, 0.47, 0.13, 22, 3], [0.18, 0.84, 0.15, -12, 2]];
   const ends = endD.map(d => bottle(d[4]));
 
   let W = 1, H = 1, wpp = 1;
@@ -95,10 +95,10 @@ export async function initScene(canvas, opts) {
   let mx = 0, my = 0, smx = 0, smy = 0;
   addEventListener("pointermove", e => { mx = e.clientX / W - 0.5; my = e.clientY / H - 0.5; }, { passive: true });
 
-  const t0 = performance.now();
+  let t = 0, tPrev = performance.now();
   let intro = 0; // 0..1 entry anim
   function frame(state) {
-    const t = (performance.now() - t0) / 1000;
+    const nowT = performance.now(); t += Math.min(0.05, (nowT - tPrev) / 1000); tPrev = nowT;
     smx += (mx - smx) * 0.05; smy += (my - smy) * 0.05;
     const m = W <= 768;
     const HL = m ? heroM : heroD;
@@ -106,7 +106,7 @@ export async function initScene(canvas, opts) {
     const heroT = ss(0, state.prodTop, s); // hero -> first product
     const ip = state.intro;
     // product bottle target
-    const PX = m ? 0.69 * W : 0.5 * W, PY = m ? 0.52 * H : 0.46 * H, PH = m ? 0.5 * H : 0.8 * H;
+    const PX = m ? 0.69 * W : 0.5 * W, PY = m ? 0.52 * H : 0.46 * H, PH = m ? 0.33 * H : 0.52 * H;
     // spin & kind from product reveals
     let spin = 0, kind = HL[0][4];
     state.reveals.forEach((r, k) => { spin += ss(0, 1, r) * Math.PI * 2; if (r > 0.5) kind = k + 1; });
