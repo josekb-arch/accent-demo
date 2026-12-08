@@ -49,7 +49,7 @@ function buildMap() {
 function buildList() {
   const ul = $("#addr"), err = $("#perr"), box = $("#plist"), prev = $("#pprev"), next = $("#pnext");
   const render = list => {
-    ul.innerHTML = list.map(([n, a], i) => `<li class="address" data-i="${STORES.findIndex(s => s[0] === n)}"><p class="address__title">${n}</p><address class="address__content">${a}</address><a class="address__link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}" target="_blank" rel="noopener" aria-label="Cómo llegar a ${a}">Voy</a></li>`).join("");
+    ul.innerHTML = list.map(([n, a], i) => `<li class="address" data-i="${STORES.findIndex(s => s[0] === n)}"><p class="address__title">${n}</p><address class="address__content">${a}</address><a class="address__link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}" target="_blank" rel="noopener" aria-label="Voy: cómo llegar a ${a}">Voy</a></li>`).join("");
     box.scrollTop = 0; upd();
   };
   const upd = () => { prev.disabled = box.scrollTop < 4; next.disabled = box.scrollTop + box.clientHeight >= box.scrollHeight - 4; };
@@ -73,7 +73,8 @@ async function boot() {
   const dlg = $("#aviso");
   $$("[data-aviso]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); dlg.showModal(); }));
   $$("[data-demo]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); dlg.showModal(); }));
-  $("#avisoClose").onclick = () => dlg.close();
+  $$("dialog [data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+  $$("[data-creditos]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); $("#creditos").showModal(); }));
 
   const gsap = window.gsap, ST = window.ScrollTrigger;
   gsap.registerPlugin(ST);
@@ -81,16 +82,17 @@ async function boot() {
   if (lenis) { lenis.on("scroll", ST.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); lenis.stop(); }
 
   // GL
-  let scene = null;
+  var scene = null;
   const glOK = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } })();
-  const pct = $("#pct"); let shown = 0, target = 30;
-  const tick = setInterval(() => { shown = Math.min(target, shown + Math.max(1, Math.round((target - shown) * 0.12))); pct.textContent = shown; }, 40);
-  const fontsP = document.fonts.ready.then(() => (target = 60));
+  const pct = $("#pct"); const LT0 = performance.now(); let ready = false, shown = 0;
+  const MIN = reduce ? 300 : 2500;
+  const tick = setInterval(() => { const p = Math.min(1, (performance.now() - LT0) / MIN); shown = Math.min(ready ? 100 : 92, Math.round(100 * (1 - Math.pow(1 - p, 2)))); pct.textContent = shown; }, 40);
+  const fontsP = document.fonts.ready;
   let scenePromise = Promise.resolve(null);
   if (glOK) scenePromise = import("./scene.js?v=1").then(m => m.initScene($("#gl"), { mobile: isMobile() })).catch(e => { console.warn("gl off", e && e.message); return null; });
   else document.documentElement.classList.add("no-gl");
   await fontsP; scene = await scenePromise; if (!scene) document.documentElement.classList.add("no-gl");
-  target = 100; await new Promise(r => setTimeout(r, reduce ? 50 : 700)); clearInterval(tick); pct.textContent = 100;
+  ready = true; while (performance.now() - LT0 < MIN + 80) await new Promise(r => setTimeout(r, 40)); clearInterval(tick); pct.textContent = 100;
   const loader = $("#loader"); loader.classList.add("is-done");
   setTimeout(() => loader.classList.add("is-out"), reduce ? 0 : 500);
   document.body.classList.remove("is-loading"); if (lenis) lenis.start();
@@ -123,6 +125,11 @@ async function boot() {
       state.reveals[i - 1] = r;
       p.style.clipPath = `inset(${(1 - r) * 100}% 0 0)`;
     });
+    prods.forEach((p, i) => {
+      const rin = i === 0 ? 1 : state.reveals[i - 1], rout = i < prods.length - 1 ? state.reveals[i] : 0;
+      const a = Math.min(1, Math.max(0, (rin - 0.5) / 0.4)) * (1 - Math.min(1, rout / 0.3));
+      if (p._a !== a) { p._a = a; p.style.setProperty("--ta", a.toFixed(3)); }
+    });
     // fruits parallax within products
     prods.forEach((p, i) => {
       const f = $(".product__fruit", p); if (!f || reduce) return;
@@ -133,6 +140,7 @@ async function boot() {
     const h = $("#header"); let col = "red";
     for (const sec of $$("[data-header]")) { const r = sec.getBoundingClientRect(); if (r.top <= 40 && r.bottom > 40) { col = sec.dataset.header; break; } }
     if (s > state.prodTop - 60 && s < state.prodExit + vh * 0.2) col = "white";
+    if (col === "orange" && s + 40 > state.endTop && s + 40 < state.endTop + state.endH * 0.42) col = "white";
     h.className = "appHeader" + (col === "white" ? "" : " appHeader--" + col) + (s > vh * 0.5 ? " appHeader--visible" : "");
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
@@ -143,7 +151,6 @@ async function boot() {
     $$(".appEnd__fruit").forEach((el, i) => gsap.fromTo(el, { y: 120 + i * 40, rotate: -20 + i * 15 }, { y: -120 - i * 50, rotate: 25 - i * 10, ease: "none", scrollTrigger: { trigger: "#historia", start: "top bottom", end: "bottom top", scrub: true } }));
     $$(".appEnd__block").forEach(b => gsap.from(b.children, { y: 60, opacity: 0, duration: 1.1, stagger: 0.12, ease: "power3.out", scrollTrigger: { trigger: b, start: "top 80%" } }));
     gsap.from(".salepoint__searchbar", { y: 80, opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: "#puntos", start: "top 70%" } });
-    $$(".product .title-container, .product .description-container").forEach(el => gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el.closest(".product") === prods[0] ? "#productos" : "#productos", start: "top 60%", once: true } }));
   }
   // wavy headline driven by velocity
   const disp = document.getElementById("ondasMap"); let wv = 0;
@@ -151,23 +158,33 @@ async function boot() {
   const vid = $("#story");
   new IntersectionObserver(([e]) => { if (e.isIntersecting) { vid.play().catch(() => {}); } else vid.pause(); }, { rootMargin: "200px" }).observe(vid);
 
-  // marquees
-  const mq = $$(".marquee").map(m => ({ m, inners: $$(".marquee__inner", m), x: 0, sp: +m.dataset.speed || 1 }));
+  // marquees (ancho cacheado en resize, solo se animan si están a la vista)
+  const mq = $$(".marquee").map(m => ({ m, inners: $$(".marquee__inner", m), x: 0, w: 1, on: false, sp: +m.dataset.speed || 1 }));
+  const measureMq = () => mq.forEach(o => { o.w = o.inners[0].offsetWidth + parseFloat(getComputedStyle(o.inners[0]).columnGap || 0) || 1; });
+  measureMq(); addEventListener("resize", measureMq); document.fonts.ready.then(measureMq);
+  const mio = new IntersectionObserver(es => es.forEach(e => { const o = mq.find(q => q.m === e.target); if (o) o.on = e.isIntersecting; }), { rootMargin: "50px" });
+  mq.forEach(o => mio.observe(o.m));
+  // render bajo demanda: se dibuja mientras hay actividad (scroll, puntero, resize, intro) y se duerme tras 3 s quieto
+  let lastAct = performance.now();
+  const wake = () => { lastAct = performance.now(); };
+  ["scroll", "pointermove", "touchstart", "touchmove", "resize", "keydown"].forEach(ev => addEventListener(ev, wake, { passive: true }));
   let lastS = scrollY, vel = 0;
   gsap.ticker.add(() => {
     const s = scrollY; vel += ((s - lastS) - vel) * 0.2; lastS = s;
+    const moving = Math.abs(vel) > 0.05;
+    if (moving) wake();
     if (!reduce) mq.forEach(o => {
-      const r = o.m.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight + 50) return;
-      const w = o.inners[0].offsetWidth + parseFloat(getComputedStyle(o.inners[0]).columnGap || 0);
+      if (!o.on) return;
       o.x -= o.sp * (1 + Math.min(6, Math.abs(vel) * 0.08));
-      if (-o.x >= w) o.x += w;
+      if (-o.x >= o.w) o.x += o.w;
       o.inners.forEach(n => (n.style.transform = `translate3d(${o.x}px,0,0)`));
     });
-    if (disp) { const tgt = reduce ? 0 : Math.min(40, Math.abs(vel) * 1.6); wv += (tgt - wv) * 0.1; disp.setAttribute("scale", wv.toFixed(1)); }
+    if (disp && (moving || wv > 0.05)) { const tgt = reduce ? 0 : Math.min(40, Math.abs(vel) * 1.6); wv += (tgt - wv) * 0.1; disp.setAttribute("scale", wv.toFixed(1)); }
     if (scene) {
       const vh = innerHeight; const endVis = s + vh > state.endTop && s < state.endTop + state.endH;
-      if (s < state.prodExit + vh * 1.1 || endVis) { scene.renderer.domElement.style.visibility = "visible"; scene.frame(state); }
-      else scene.renderer.domElement.style.visibility = "hidden";
+      const show = s < state.prodExit + vh * 1.1 || endVis;
+      scene.renderer.domElement.style.visibility = show ? "visible" : "hidden";
+      if (show && (state.intro < 1 || performance.now() - lastAct < 3000)) scene.frame(state);
     }
   });
   ST.refresh();
