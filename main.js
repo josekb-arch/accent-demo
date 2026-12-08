@@ -149,7 +149,7 @@ async function boot() {
   const disp = document.getElementById("ondasMap"); let wv = 0;
   // video
   const vid = $("#story");
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (vid.preload !== "auto") { vid.preload = "auto"; vid.load(); } vid.play().catch(() => {}); } else vid.pause(); }, { rootMargin: "200px" }).observe(vid);
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { vid.play().catch(() => {}); } else vid.pause(); }, { rootMargin: "200px" }).observe(vid);
 
   // marquees
   const mq = $$(".marquee").map(m => ({ m, inners: $$(".marquee__inner", m), x: 0, sp: +m.dataset.speed || 1 }));
