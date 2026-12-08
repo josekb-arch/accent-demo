@@ -37,7 +37,7 @@ i{font-style:italic}
 .loader.is-out{opacity:0;visibility:hidden;pointer-events:none}
 
 /* hero */
-.appHero{position:relative;z-index:1;height:150svh;display:flex;justify-content:center;align-items:flex-start;color:#fff;font-size:32px;font-weight:500;line-height:1;background:radial-gradient(ellipse 150% 100% at 50% 100%,#d00 0 50%,#e23a3a 60%,#eab9b9 78%,#efeded 96%)}
+.appHero{position:relative;z-index:1;height:150svh;display:flex;justify-content:center;align-items:flex-start;color:#fff;font-size:32px;font-weight:500;line-height:1;background:radial-gradient(ellipse 190% 130% at 50% 100%,#d00 0 52%,#e23a3a 62%,#eab9b9 78%,#efeded 92%)}
 .appHero__logo{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;font-family:var(--f-serif);font-weight:300;font-size:min(31vw,440px);letter-spacing:-.06em;line-height:1;color:#f4f2f2;padding-bottom:0;padding-top:8vh;white-space:nowrap}
 .appHero__text-container{z-index:3;flex-direction:column;padding:40px;display:flex;position:absolute;top:calc(50svh + 75px);left:50%;transform:translate(-128px);margin-left:-116px}
 .appHero__text-container p:first-child{margin-left:8px}
