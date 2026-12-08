@@ -13,7 +13,7 @@
 <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=2">
 <link rel="stylesheet" href="style.css?v=2">
-<noscript><style>#loader{display:none}body.is-loading{overflow:auto}.product+.product{clip-path:none}.product{position:relative}.product-wrapper{height:auto}.products-wrapper-pin{height:auto}</style></noscript>
+<noscript><style>#loader{display:none}body.is-loading{overflow:auto}.product+.product{clip-path:none}.product{position:relative}.prod-fijo{height:auto}.pin-prods{height:auto}</style></noscript>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body class="is-loading">
@@ -21,9 +21,9 @@
 <a class="skip" href="#productos">Saltar al contenido</a>
 <div class="grain" aria-hidden="true"></div>
 
-<header class="appHeader appHeader--red" id="header">
- <a class="appHeader__logo" href="#top" aria-label="Brío, inicio">brío</a>
- <a class="appHeader__commander" href="#puntos">pedir</a>
+<header class="bhead bhead--red" id="header">
+ <a class="bhead__logo" href="#top" aria-label="Brío, inicio">brío</a>
+ <a class="bhead__commander" href="#puntos">pedir</a>
 </header>
 
 <div class="loader" id="loader" aria-hidden="true">
@@ -33,107 +33,107 @@
 </div>
 
 <main id="top">
- <section class="appHero" id="hero" data-header="red">
+ <section class="bhero" id="hero" data-header="red">
   <h1 class="sr-only">Brío, bebidas burbujeantes naturales hechas en México</h1>
-  <div class="appHero__logo" aria-hidden="true">brío</div>
-  <div class="appHero__text-container"><p>Burbujas</p><p>con mucho</p><p>carácter</p></div>
-  <button class="appHero__scroll" id="heroScroll" aria-label="Descubrir los productos"><img src="assets/flecha.svg" alt="" width="40" height="30"></button>
+  <div class="bhero__logo" aria-hidden="true">brío</div>
+  <div class="bhero__text-container"><p>Burbujas</p><p>con mucho</p><p>carácter</p></div>
+  <button class="bhero__scroll" id="heroScroll" aria-label="Descubrir los productos"><img src="assets/flecha.svg" alt="" width="40" height="30"></button>
  </section>
 
  <canvas id="gl" class="gl" aria-hidden="true"></canvas>
  <div class="hero__static" aria-hidden="true"><img src="assets/img/botella-2.svg" alt="" width="120" height="400"><img src="assets/img/botella-4.svg" alt="" width="120" height="400"><img src="assets/img/botella-3.svg" alt="" width="120" height="400"></div>
 
- <div class="products-wrapper-pin" id="productos" data-header="white">
-  <div class="product-wrapper">
+ <div class="pin-prods" id="productos" data-header="white">
+  <div class="prod-fijo">
 <section class="product" data-i="0" style="--color:var(--c-red)">
   <div class="product__bg"></div>
   <img class="product__bottle" src="assets/img/botella-1.svg" alt="" width="120" height="400">
   <img class="product__fruit product__fruit--jengibre" src="assets/img/jengibre.webp" alt="Raíz de jengibre" width="400" height="400" loading="eager" decoding="async">
-  <div class="title-container"><h2>El Ginger Beer</h2><h3>Jengibre de Chiapas<br>&amp; piloncillo</h3></div>
-  <div class="info-container">
-   <div class="description-container"><p>Picante, dulce y con <i>chispa</i>: el sabor de una <i>tarde</i> de mercado</p></div>
-   <div class="ingredients-container"><div class="ingredients-list"><p class="ingredients-title">Ingredientes</p><p class="ingredients-description">Agua de manantial gasificada, jugo de jengibre* (14%), piloncillo* (5,5%), infusión de raíz de jengibre* (3,2%), jugo de limón*, acidulante: ácido cítrico, extracto de stevia. </p><p class="ingredients-infos">*de cultivo orgánico. Receta ficticia de demostración.</p></div><img class="sello" src="assets/sello.svg" alt="Sello 100% natural (ilustrativo)" width="56" height="75"></div>
+  <div class="prod-titulo"><h2>El Ginger Beer</h2><h3>Jengibre de Chiapas<br>&amp; piloncillo</h3></div>
+  <div class="prod-info">
+   <div class="prod-desc"><p>Picante, dulce y con <i>chispa</i>: el sabor de una <i>tarde</i> de mercado</p></div>
+   <div class="prod-ingr"><div class="ingr-lista"><p class="ingr-titulo">Ingredientes</p><p class="ingr-desc">Agua de manantial gasificada, jugo de jengibre* (14%), piloncillo* (5,5%), infusión de raíz de jengibre* (3,2%), jugo de limón*, acidulante: ácido cítrico, extracto de stevia. </p><p class="ingr-nota">*de cultivo orgánico. Receta ficticia de demostración.</p></div><img class="sello" src="assets/sello.svg" alt="Sello 100% natural (ilustrativo)" width="56" height="75"></div>
   </div>
  </section>
 <section class="product" data-i="1" style="--color:var(--c-peach)">
   <div class="product__bg"></div>
   <img class="product__bottle" src="assets/img/botella-2.svg" alt="" width="120" height="400">
   <img class="product__fruit product__fruit--mango" src="assets/img/mango.webp" alt="Mango maduro" width="400" height="400" loading="lazy" decoding="async">
-  <div class="title-container"><h2>Burbuja de mango</h2><h3>Mango criollo<br>&amp; flor de jamaica</h3></div>
-  <div class="info-container">
-   <div class="description-container"><p>Fruta madura con un cierre <i>ácido</i> y <i>floral</i> que despierta la sed</p></div>
-   <div class="ingredients-container"><div class="ingredients-list"><p class="ingredients-title">Ingredientes</p><p class="ingredients-description">Agua, pulpa de mango criollo* (6%), azúcar de caña* (4%), infusión de flor de jamaica* (2,4%), jugo de lima*, antioxidante: ácido ascórbico, acidulante: ácido cítrico. </p><p class="ingredients-infos">*de cultivo orgánico. Receta ficticia de demostración.</p></div><img class="sello" src="assets/sello.svg" alt="Sello 100% natural (ilustrativo)" width="56" height="75"></div>
+  <div class="prod-titulo"><h2>Burbuja de mango</h2><h3>Mango criollo<br>&amp; flor de jamaica</h3></div>
+  <div class="prod-info">
+   <div class="prod-desc"><p>Fruta madura con un cierre <i>ácido</i> y <i>floral</i> que despierta la sed</p></div>
+   <div class="prod-ingr"><div class="ingr-lista"><p class="ingr-titulo">Ingredientes</p><p class="ingr-desc">Agua, pulpa de mango criollo* (6%), azúcar de caña* (4%), infusión de flor de jamaica* (2,4%), jugo de lima*, antioxidante: ácido ascórbico, acidulante: ácido cítrico. </p><p class="ingr-nota">*de cultivo orgánico. Receta ficticia de demostración.</p></div><img class="sello" src="assets/sello.svg" alt="Sello 100% natural (ilustrativo)" width="56" height="75"></div>
   </div>
  </section>
 <section class="product" data-i="2" style="--color:var(--c-orange)">
   <div class="product__bg"></div>
   <img class="product__bottle" src="assets/img/botella-3.svg" alt="" width="120" height="400">
   <img class="product__fruit product__fruit--mandarina" src="assets/img/mandarina.webp" alt="Mandarina con hojas" width="400" height="400" loading="lazy" decoding="async">
-  <div class="title-container"><h2>La Limonada</h2><h3>Mandarina de Nuevo León<br>&amp; hierbabuena</h3></div>
-  <div class="info-container">
-   <div class="description-container"><p>Cítrica, ligera y con <i>hierbabuena</i> recién cortada</p></div>
-   <div class="ingredients-container"><div class="ingredients-list"><p class="ingredients-title">Ingredientes</p><p class="ingredients-description">Agua de manantial gasificada, jugo de mandarina* (4%), azúcar de caña* (3%), infusión de hierbabuena* (0,8%), infusión de genciana* (0,4%), acidulante: ácido cítrico. </p><p class="ingredients-infos">*de cultivo orgánico. Receta ficticia de demostración.</p></div><img class="sello" src="assets/sello.svg" alt="Sello 100% natural (ilustrativo)" width="56" height="75"></div>
+  <div class="prod-titulo"><h2>La Limonada</h2><h3>Mandarina de Nuevo León<br>&amp; hierbabuena</h3></div>
+  <div class="prod-info">
+   <div class="prod-desc"><p>Cítrica, ligera y con <i>hierbabuena</i> recién cortada</p></div>
+   <div class="prod-ingr"><div class="ingr-lista"><p class="ingr-titulo">Ingredientes</p><p class="ingr-desc">Agua de manantial gasificada, jugo de mandarina* (4%), azúcar de caña* (3%), infusión de hierbabuena* (0,8%), infusión de genciana* (0,4%), acidulante: ácido cítrico. </p><p class="ingr-nota">*de cultivo orgánico. Receta ficticia de demostración.</p></div><img class="sello" src="assets/sello.svg" alt="Sello 100% natural (ilustrativo)" width="56" height="75"></div>
   </div>
  </section>
 <section class="product" data-i="3" style="--color:var(--c-blue)">
   <div class="product__bg"></div>
   <img class="product__bottle" src="assets/img/botella-4.svg" alt="" width="120" height="400">
   <img class="product__fruit product__fruit--romero" src="assets/img/romero.webp" alt="Rama de romero en flor" width="400" height="400" loading="lazy" decoding="async">
-  <div class="title-container"><h2>Tónico<br>Floral</h2><h3>Genciana amarga<br>&amp; romero fresco</h3></div>
-  <div class="info-container">
-   <div class="description-container"><p>Para quien pide algo <i>sin alcohol</i> y no quiere sentirse a medias</p></div>
-   <div class="ingredients-container"><div class="ingredients-list"><p class="ingredients-title">Ingredientes</p><p class="ingredients-description">Agua de manantial gasificada, infusión de genciana* (2,1%), azúcar de caña* (2%), extracto de romero* (0,3%), acidulante: ácido cítrico. </p><p class="ingredients-infos">*de cultivo orgánico. Receta ficticia de demostración.</p></div><img class="sello" src="assets/sello.svg" alt="Sello 100% natural (ilustrativo)" width="56" height="75"></div>
+  <div class="prod-titulo"><h2>Tónico<br>Floral</h2><h3>Genciana amarga<br>&amp; romero fresco</h3></div>
+  <div class="prod-info">
+   <div class="prod-desc"><p>Para quien pide algo <i>sin alcohol</i> y no quiere sentirse a medias</p></div>
+   <div class="prod-ingr"><div class="ingr-lista"><p class="ingr-titulo">Ingredientes</p><p class="ingr-desc">Agua de manantial gasificada, infusión de genciana* (2,1%), azúcar de caña* (2%), extracto de romero* (0,3%), acidulante: ácido cítrico. </p><p class="ingr-nota">*de cultivo orgánico. Receta ficticia de demostración.</p></div><img class="sello" src="assets/sello.svg" alt="Sello 100% natural (ilustrativo)" width="56" height="75"></div>
   </div>
  </section>
   </div>
  </div>
 
- <div class="media" data-header="white"><img src="assets/img/intro.webp" alt="Persona caminando con una canasta de botellas de vidrio" class="image image--intro" width="768" height="1024" decoding="async" loading="lazy"></div>
+ <div class="foto" data-header="white"><img src="assets/img/intro.webp" alt="Persona caminando con una canasta de botellas de vidrio" class="foto-img foto-img--intro" width="768" height="1024" decoding="async" loading="lazy"></div>
 
- <section id="puntos" class="salepoint" data-header="orange" aria-labelledby="ptitle">
-  <div class="salepoint__map" id="map" aria-hidden="true"></div>
-  <div class="map-zoom"><button class="map-zoom__btn" data-z="1" aria-label="Acercar"><span>+</span></button><button class="map-zoom__btn" data-z="-1" aria-label="Alejar"><span>−</span></button></div>
-  <div class="salepoint__searchbar">
-   <h2 class="salepoint__title" id="ptitle">Puntos de venta</h2>
-   <form class="salepoint__search" id="search" action="." role="search"><input placeholder="Busca por código postal" aria-label="Buscar un punto de venta por código postal" type="text" inputmode="numeric" maxlength="5" name="search" autocomplete="off"><button type="submit" aria-label="Buscar"><svg viewBox="0 0 20 20" width="20" height="20"><circle cx="8.5" cy="8.5" r="6.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M13.5 13.5L19 19" stroke="#fff" stroke-width="1.6"/></svg></button></form>
-   <small class="salepoint__error" id="perr" hidden>Sin resultados para ese código postal</small>
-   <div class="address-list-scroll" id="plist"><ul class="address-list" id="addr" aria-label="Nuestros puntos de venta"></ul></div>
-   <div class="address-nav"><button class="address-nav__btn" id="pprev" aria-label="Anteriores" disabled><img src="assets/flecha.svg" class="is-up" alt="" width="40" height="30"></button><button class="address-nav__btn" id="pnext" aria-label="Siguientes"><img src="assets/flecha.svg" alt="" width="40" height="30"></button></div>
+ <section id="puntos" class="pventa" data-header="orange" aria-labelledby="ptitle">
+  <div class="pventa__map" id="map" aria-hidden="true"></div>
+  <div class="mapa-zoom"><button class="mapa-zoom__btn" data-z="1" aria-label="Acercar"><span>+</span></button><button class="mapa-zoom__btn" data-z="-1" aria-label="Alejar"><span>−</span></button></div>
+  <div class="pventa__searchbar">
+   <h2 class="pventa__title" id="ptitle">Puntos de venta</h2>
+   <form class="pventa__search" id="search" action="." role="search"><input placeholder="Busca por código postal" aria-label="Buscar un punto de venta por código postal" type="text" inputmode="numeric" maxlength="5" name="search" autocomplete="off"><button type="submit" aria-label="Buscar"><svg viewBox="0 0 20 20" width="20" height="20"><circle cx="8.5" cy="8.5" r="6.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M13.5 13.5L19 19" stroke="#fff" stroke-width="1.6"/></svg></button></form>
+   <small class="pventa__error" id="perr" hidden>Sin resultados para ese código postal</small>
+   <div class="tienda-scroll" id="plist"><ul class="tienda-lista" id="addr" aria-label="Nuestros puntos de venta"></ul></div>
+   <div class="tienda-nav"><button class="tienda-nav__btn" id="pprev" aria-label="Anteriores" disabled><img src="assets/flecha.svg" class="is-up" alt="" width="40" height="30"></button><button class="tienda-nav__btn" id="pnext" aria-label="Siguientes"><img src="assets/flecha.svg" alt="" width="40" height="30"></button></div>
   </div>
  </section>
 
- <section class="story-media" data-header="white" aria-label="Brío en el día a día"><video class="story-media__video" id="story" muted loop playsinline preload="none" poster="assets/img/brindis-poster.jpg"><source src="assets/video/brindis.mp4" type="video/mp4"></video></section>
+ <section class="escena" data-header="white" aria-label="Brío en el día a día"><video class="escena__video" id="story" muted loop playsinline preload="none" poster="assets/img/brindis-poster.jpg"><source src="assets/video/brindis.mp4" type="video/mp4"></video></section>
 
- <section class="appEnd" id="historia" data-header="orange">
-  <img class="appEnd__fruit f1" src="assets/img/mango.webp" alt="" width="341" height="386" loading="lazy">
-  <img class="appEnd__fruit f2" src="assets/img/romero.webp" alt="" width="361" height="396" loading="lazy">
-  <img class="appEnd__fruit f3" src="assets/img/mandarina.webp" alt="" width="344" height="336" loading="lazy">
-  <img class="appEnd__fruit f4" src="assets/img/jengibre.webp" alt="" width="435" height="409" loading="lazy">
-  <div class="appEnd__inner">
-   <div class="appEnd__block appEnd__block--blue">
-    <div class="appEnd__label"><h2 class="appEnd__label-title">¿Qué hay detrás<br>de la botella?</h2><p class="appEnd__label-body">Salimos de una cocina<br>de barrio con ganas de</p></div>
-    <p class="appEnd__headline wavy">ponerle burbujas a los sabores de casa.</p>
-    <p class="appEnd__description">Mezclamos fruta, raíces y flores de pequeños productores del país con agua de manantial y poca azúcar.<br><br>El resultado es una soda que sabe a ingrediente de verdad, para tomar sola, con hielo o como base de tus mezclas favoritas sin alcohol.</p>
+ <section class="bhist" id="historia" data-header="orange">
+  <img class="bhist__fruit f1" src="assets/img/mango.webp" alt="" width="341" height="386" loading="lazy">
+  <img class="bhist__fruit f2" src="assets/img/romero.webp" alt="" width="361" height="396" loading="lazy">
+  <img class="bhist__fruit f3" src="assets/img/mandarina.webp" alt="" width="344" height="336" loading="lazy">
+  <img class="bhist__fruit f4" src="assets/img/jengibre.webp" alt="" width="435" height="409" loading="lazy">
+  <div class="bhist__inner">
+   <div class="bhist__block bhist__block--blue">
+    <div class="bhist__label"><h2 class="bhist__label-title">¿Qué hay detrás<br>de la botella?</h2><p class="bhist__label-body">Salimos de una cocina<br>de barrio con ganas de</p></div>
+    <p class="bhist__headline wavy">ponerle burbujas a los sabores de casa.</p>
+    <p class="bhist__description">Mezclamos fruta, raíces y flores de pequeños productores del país con agua de manantial y poca azúcar.<br><br>El resultado es una soda que sabe a ingrediente de verdad, para tomar sola, con hielo o como base de tus mezclas favoritas sin alcohol.</p>
    </div>
-   <div class="appEnd__block appEnd__block--light">
-    <div class="appEnd__label"><h2 class="appEnd__label-title">Cada botella<br>hace un viaje</h2><p class="appEnd__label-body">que empieza en bares,<br>fondas, cafés y<br>ferias de barrio.</p></div>
-    <p class="appEnd__headline wavy">Botella<br>que va<br>y vuelve</p>
-    <p class="appEnd__description">Volver a llenar el vidrio evita basura y gasta menos energía que fundirlo otra vez. Por eso cada envase se junta, se enjuaga y regresa a la línea en lugar de terminar en el contenedor.<br><br>En los supermercados aún no hay una ruta práctica para devolver envases, así que hoy trabajamos con negocios aliados y buscamos socios para abrir más puntos de retorno.</p>
+   <div class="bhist__block bhist__block--light">
+    <div class="bhist__label"><h2 class="bhist__label-title">Cada botella<br>hace un viaje</h2><p class="bhist__label-body">que empieza en bares,<br>fondas, cafés y<br>ferias de barrio.</p></div>
+    <p class="bhist__headline wavy">Botella<br>que va<br>y vuelve</p>
+    <p class="bhist__description">Volver a llenar el vidrio evita basura y gasta menos energía que fundirlo otra vez. Por eso cada envase se junta, se enjuaga y regresa a la línea en lugar de terminar en el contenedor.<br><br>En los supermercados aún no hay una ruta práctica para devolver envases, así que hoy trabajamos con negocios aliados y buscamos socios para abrir más puntos de retorno.</p>
    </div>
   </div>
  </section>
 
- <div class="media" data-header="white"><img src="assets/img/cierre.webp" alt="Manos sosteniendo dos botellas de vidrio" class="image image--closing" width="768" height="1024" decoding="async" loading="lazy"></div>
+ <div class="foto" data-header="white"><img src="assets/img/cierre.webp" alt="Manos sosteniendo dos botellas de vidrio" class="foto-img foto-img--closing" width="768" height="1024" decoding="async" loading="lazy"></div>
 </main>
 
-<footer class="appFooter" data-header="red">
- <div class="appFooterContact">
-  <div class="marquee" data-speed="1.1"><div class="marquee__inner"><span class="appFooterContact__marquee">hola@briobebidas.mx</span></div><div class="marquee__inner" aria-hidden="true"><span class="appFooterContact__marquee">hola@briobebidas.mx</span></div></div>
-  <a href="#contacto-demo" class="appFooterContact__mail" data-demo>Escríbenos<br>un correo</a>
-  <a href="#contacto-demo" class="appFooterContact__instagram" data-demo>Síguenos<br>en Instagram</a>
+<footer class="bpie" data-header="red">
+ <div class="bcontacto">
+  <div class="cinta" data-speed="1.1"><div class="cinta__inner"><span class="bcontacto__cinta">hola@briobebidas.mx</span></div><div class="cinta__inner" aria-hidden="true"><span class="bcontacto__cinta">hola@briobebidas.mx</span></div></div>
+  <a href="#contacto-demo" class="bcontacto__mail" data-demo>Escríbenos<br>un correo</a>
+  <a href="#contacto-demo" class="bcontacto__instagram" data-demo>Síguenos<br>en Instagram</a>
  </div>
- <div class="appFooter__logoCarousel"><div class="marquee" data-speed="0.6"><div class="marquee__inner"><span class="mini-logo">brío</span><p>Burbujas con<br>mucho carácter</p></div><div class="marquee__inner" aria-hidden="true"><span class="mini-logo">brío</span><p>Burbujas con<br>mucho carácter</p></div><div class="marquee__inner" aria-hidden="true"><span class="mini-logo">brío</span><p>Burbujas con<br>mucho carácter</p></div><div class="marquee__inner" aria-hidden="true"><span class="mini-logo">brío</span><p>Burbujas con<br>mucho carácter</p></div><div class="marquee__inner" aria-hidden="true"><span class="mini-logo">brío</span><p>Burbujas con<br>mucho carácter</p></div><div class="marquee__inner" aria-hidden="true"><span class="mini-logo">brío</span><p>Burbujas con<br>mucho carácter</p></div></div></div>
- <div class="appFooter__links"><a href="#aviso" data-aviso>Aviso legal</a><a href="#creditos" data-creditos>Créditos</a><p>©2026 Brío — marca ficticia de demostración</p></div>
+ <div class="bpie__logoCarousel"><div class="cinta" data-speed="0.6"><div class="cinta__inner"><span class="mini-logo">brío</span><p>Burbujas con<br>mucho carácter</p></div><div class="cinta__inner" aria-hidden="true"><span class="mini-logo">brío</span><p>Burbujas con<br>mucho carácter</p></div><div class="cinta__inner" aria-hidden="true"><span class="mini-logo">brío</span><p>Burbujas con<br>mucho carácter</p></div><div class="cinta__inner" aria-hidden="true"><span class="mini-logo">brío</span><p>Burbujas con<br>mucho carácter</p></div><div class="cinta__inner" aria-hidden="true"><span class="mini-logo">brío</span><p>Burbujas con<br>mucho carácter</p></div><div class="cinta__inner" aria-hidden="true"><span class="mini-logo">brío</span><p>Burbujas con<br>mucho carácter</p></div></div></div>
+ <div class="bpie__links"><a href="#aviso" data-aviso>Aviso legal</a><a href="#creditos" data-creditos>Créditos</a><p>©2026 Brío — marca ficticia de demostración</p></div>
 </footer>
 
 <dialog class="aviso" id="creditos"><p><strong>Créditos.</strong> Fotos y recortes de fruta generados con IA para esta demo. Clip: Mixkit (licencia libre). Tipografías Newsreader y Poppins (SIL OFL). Código: GSAP, Lenis y Three.js. Marca, textos y tiendas ficticios.</p><button type="button" data-close>Cerrar</button></dialog>

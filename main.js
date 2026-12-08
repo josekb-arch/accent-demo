@@ -33,12 +33,12 @@ function buildMap() {
   STORES.forEach((s, i) => { const x = s[2] * W, y = s[3] * H; p += `<g class="pin" data-i="${i}" style="transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="17" fill="#ff5000" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-family="Newsreader,serif" font-size="18" fill="#fff">b</text></g>`; });
   for (let k = 0; k < 26; k++) { const x = 0.35 * W + rnd() * 0.55 * W, y = 0.1 * H + rnd() * 0.85 * H; p += `<circle cx="${x}" cy="${y}" r="11" fill="#ff5000" stroke="#fff" stroke-width="2" opacity=".85"/>`; }
   host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${p}</svg>`;
-  const pop = document.createElement("div"); pop.className = "map-pop"; pop.hidden = true; host.appendChild(pop);
+  const pop = document.createElement("div"); pop.className = "mapa-pop"; pop.hidden = true; host.appendChild(pop);
   let z = 1; const svg = $("svg", host);
-  $$(".map-zoom__btn").forEach(b => b.addEventListener("click", () => { z = Math.min(2.2, Math.max(1, z + 0.3 * +b.dataset.z)); svg.style.transform = `scale(${z})`; }));
+  $$(".mapa-zoom__btn").forEach(b => b.addEventListener("click", () => { z = Math.min(2.2, Math.max(1, z + 0.3 * +b.dataset.z)); svg.style.transform = `scale(${z})`; }));
   const show = i => {
     $$(".pin").forEach(e => e.classList.toggle("is-on", +e.dataset.i === i));
-    $$(".address").forEach(e => e.classList.toggle("is-on", +e.dataset.i === i));
+    $$(".tienda").forEach(e => e.classList.toggle("is-on", +e.dataset.i === i));
     const g = $(`.pin[data-i="${i}"]`, host); if (!g) return;
     const r = g.getBoundingClientRect(), hr = host.getBoundingClientRect();
     pop.innerHTML = `<b>${STORES[i][0]}</b>${STORES[i][1]}`; pop.style.left = r.left - hr.left + r.width / 2 + "px"; pop.style.top = r.top - hr.top + "px"; pop.hidden = false;
@@ -49,14 +49,14 @@ function buildMap() {
 function buildList() {
   const ul = $("#addr"), err = $("#perr"), box = $("#plist"), prev = $("#pprev"), next = $("#pnext");
   const render = list => {
-    ul.innerHTML = list.map(([n, a], i) => `<li class="address" data-i="${STORES.findIndex(s => s[0] === n)}"><p class="address__title">${n}</p><address class="address__content">${a}</address><a class="address__link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}" target="_blank" rel="noopener" aria-label="Voy: cómo llegar a ${a}">Voy</a></li>`).join("");
+    ul.innerHTML = list.map(([n, a], i) => `<li class="tienda" data-i="${STORES.findIndex(s => s[0] === n)}"><p class="tienda__title">${n}</p><address class="tienda__content">${a}</address><a class="tienda__link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}" target="_blank" rel="noopener" aria-label="Voy: cómo llegar a ${a}">Voy</a></li>`).join("");
     box.scrollTop = 0; upd();
   };
   const upd = () => { prev.disabled = box.scrollTop < 4; next.disabled = box.scrollTop + box.clientHeight >= box.scrollHeight - 4; };
   box.addEventListener("scroll", upd, { passive: true });
   prev.onclick = () => box.scrollBy({ top: -328, behavior: "smooth" });
   next.onclick = () => box.scrollBy({ top: 328, behavior: "smooth" });
-  ul.addEventListener("pointerover", e => { const li = e.target.closest(".address"); if (li && window.__showStore && !isMobile()) window.__showStore(+li.dataset.i); });
+  ul.addEventListener("pointerover", e => { const li = e.target.closest(".tienda"); if (li && window.__showStore && !isMobile()) window.__showStore(+li.dataset.i); });
   $("#search").addEventListener("submit", e => {
     e.preventDefault(); const q = e.target.search.value.trim();
     const list = q ? STORES.filter(s => s[1].includes(q)) : STORES;
@@ -101,10 +101,10 @@ async function boot() {
   if (!reduce) gsap.to(state, { intro: 1, duration: 1.6, ease: "expo.out", delay: 0.25 }); else state.intro = 1;
   // hero intro
   if (!reduce) {
-    gsap.from(".appHero__logo", { yPercent: 18, opacity: 0, duration: 1.4, ease: "expo.out", delay: 0.35 });
-    gsap.from(".appHero__text-container p", { y: 30, opacity: 0, duration: 1, stagger: 0.12, ease: "power3.out", delay: 0.8 });
-    gsap.from(".appHero__scroll", { opacity: 0, y: -10, duration: 0.8, delay: 1.3 });
-    gsap.from(".appHeader__commander", { opacity: 0, scale: 0.8, duration: 0.8, delay: 0.6, ease: "back.out(2)" });
+    gsap.from(".bhero__logo", { yPercent: 18, opacity: 0, duration: 1.4, ease: "expo.out", delay: 0.35 });
+    gsap.from(".bhero__text-container p", { y: 30, opacity: 0, duration: 1, stagger: 0.12, ease: "power3.out", delay: 0.8 });
+    gsap.from(".bhero__scroll", { opacity: 0, y: -10, duration: 0.8, delay: 1.3 });
+    gsap.from(".bhead__commander", { opacity: 0, scale: 0.8, duration: 0.8, delay: 0.6, ease: "back.out(2)" });
   }
   $("#heroScroll").onclick = () => { const y = $("#productos").offsetTop; lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: "smooth" }); };
 
@@ -141,16 +141,16 @@ async function boot() {
     for (const sec of $$("[data-header]")) { const r = sec.getBoundingClientRect(); if (r.top <= 40 && r.bottom > 40) { col = sec.dataset.header; break; } }
     if (s > state.prodTop - 60 && s < state.prodExit + vh * 0.2) col = "white";
     if (col === "orange" && s + 40 > state.endTop && s + 40 < state.endTop + state.endH * 0.42) col = "white";
-    h.className = "appHeader" + (col === "white" ? "" : " appHeader--" + col) + (s > vh * 0.5 ? " appHeader--visible" : "");
+    h.className = "bhead" + (col === "white" ? "" : " bhead--" + col) + (s > vh * 0.5 ? " bhead--visible" : "");
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  // media parallax
+  // foto parallax
   if (!reduce) {
-    $$(".image, .story-media__video").forEach(el => gsap.fromTo(el, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true } }));
-    $$(".appEnd__fruit").forEach((el, i) => gsap.fromTo(el, { y: 120 + i * 40, rotate: -20 + i * 15 }, { y: -120 - i * 50, rotate: 25 - i * 10, ease: "none", scrollTrigger: { trigger: "#historia", start: "top bottom", end: "bottom top", scrub: true } }));
-    $$(".appEnd__block").forEach(b => gsap.from(b.children, { y: 60, opacity: 0, duration: 1.1, stagger: 0.12, ease: "power3.out", scrollTrigger: { trigger: b, start: "top 80%" } }));
-    gsap.from(".salepoint__searchbar", { y: 80, opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: "#puntos", start: "top 70%" } });
+    $$(".foto-img, .escena__video").forEach(el => gsap.fromTo(el, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true } }));
+    $$(".bhist__fruit").forEach((el, i) => gsap.fromTo(el, { y: 120 + i * 40, rotate: -20 + i * 15 }, { y: -120 - i * 50, rotate: 25 - i * 10, ease: "none", scrollTrigger: { trigger: "#historia", start: "top bottom", end: "bottom top", scrub: true } }));
+    $$(".bhist__block").forEach(b => gsap.from(b.children, { y: 60, opacity: 0, duration: 1.1, stagger: 0.12, ease: "power3.out", scrollTrigger: { trigger: b, start: "top 80%" } }));
+    gsap.from(".pventa__searchbar", { y: 80, opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: "#puntos", start: "top 70%" } });
   }
   // wavy headline driven by velocity
   const disp = document.getElementById("ondasMap"); let wv = 0;
@@ -158,8 +158,8 @@ async function boot() {
   const vid = $("#story");
   new IntersectionObserver(([e]) => { if (e.isIntersecting) { vid.play().catch(() => {}); } else vid.pause(); }, { rootMargin: "200px" }).observe(vid);
 
-  // marquees (ancho cacheado en resize, solo se animan si están a la vista)
-  const mq = $$(".marquee").map(m => ({ m, inners: $$(".marquee__inner", m), x: 0, w: 1, on: false, sp: +m.dataset.speed || 1 }));
+  // cintas (ancho cacheado en resize, solo se animan si están a la vista)
+  const mq = $$(".cinta").map(m => ({ m, inners: $$(".cinta__inner", m), x: 0, w: 1, on: false, sp: +m.dataset.speed || 1 }));
   const measureMq = () => mq.forEach(o => { o.w = o.inners[0].offsetWidth + parseFloat(getComputedStyle(o.inners[0]).columnGap || 0) || 1; });
   measureMq(); addEventListener("resize", measureMq); document.fonts.ready.then(measureMq);
   const mio = new IntersectionObserver(es => es.forEach(e => { const o = mq.find(q => q.m === e.target); if (o) o.on = e.isIntersecting; }), { rootMargin: "50px" });
